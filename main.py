@@ -42,6 +42,12 @@ def main():
     with open(out_path, "wb") as handle:
         handle.write(data)
     os.chmod(out_path, 0o644)
+    # Read back and re-check: the bytes on disk must be exactly the recipe.
+    with open(out_path, "rb") as handle:
+        written = handle.read()
+    if written != data:
+        sys.stderr.write("verification failed: bytes on disk differ\n")
+        return 1
     return 0
 
 
